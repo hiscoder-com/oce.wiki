@@ -15,9 +15,9 @@
 7. Для локальной разработки можно использовать [локальную](https://supabase.com/docs/guides/cli/local-development)
  или облачную версию `Supabase`.
 
-    В Supabase надо создать новый проект, перейти в Settings -> Database, в блоке `Connection string` взять URI и установить его в `.env.local`.
+    В `Supabase` надо создать новый проект, перейти в Settings -> Database, в блоке `Connection string` взять URI и установить его в `.env.local`.
 
-    Для локальной версии Supabase будет что-то такое:
+    Для локальной версии `Supabase` будет что-то такое:
 
     `DATABASE_URL=postgresql://postgres:postgres@localhost:54322/postgres`
 8. Для того чтобы создать таблицы в базе данных, нужно запустить `yarn seed`
@@ -88,13 +88,13 @@
 
     Так как в разных языках может совпадать название - используем префикс
 
-    js - npm/
+    **js** - npm/
 
-    php - composer/
+    **php** - composer/
 
-    ruby - gem/
+    **ruby** - gem/
 
-    python - pip/
+    **python** - pip/
 
     `version` - последняя версия компонента или аппа
 
@@ -107,13 +107,13 @@
 
     Заходим в Settings -> WebHooks -> Add Webhook
 
-    Payload URL - `https://oce-site.netlify.app/api/webhook` для продакшн, `https://[URL-ID].eu.ngrok.io/api/webhook` для локальной работы
+    **Payload URL** - `https://oce-site.netlify.app/api/webhook` для продакшн, `https://[URL-ID].eu.ngrok.io/api/webhook` для локальной работы
 
-    Content type - `application/json`
+    **Content type** - `application/json`
 
-    Which events would you like to trigger this webhook? - ` Let me select individual events.`
+    **Which events would you like to trigger this webhook?** - ` Let me select individual events.`
 
     Отмечаем `Pushes` и `Repositories`
 
     Добавляем вебхук
-3. В этот момент пройдет пинговый запрос, и данные по репозиторию а так же данные с файла oce.json запишутся в базу данных
+3. В этот момент пройдет пинговый запрос, и данные по репозиторию а так же данные с файла `oce.json` запишутся в базу данных.
