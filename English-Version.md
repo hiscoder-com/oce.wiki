@@ -7,7 +7,7 @@
 3. Make a copy of `.env.local.example` and rename it to `.env.local`
     
     Here we need to specify two environment variables: `GITHUB_TOKEN` and `DATABASE_URL`
-4. We get lists of apps and components from github using GraphQL queries.
+4. We get lists of apps and components from GitHub using GraphQL queries.
     
     Therefore, you need to [generate `GITHUB_TOKEN`](https://github.com/settings/tokens/new), set the lifetime to `no expiration`, do not select scopes
 5. We use [`Prisma`](https://www.prisma.io/nextjs) as the ORM for the database
@@ -15,16 +15,16 @@
 7. For local development, you can use [local](https://supabase.com/docs/guides/cli/local-development)
  or the cloud version of `Supabase`.
 
-    In Supabase, you need to create a new project, go to Settings -> Database, take the URI in the `Connection string` block and set it to `.env.local`.
+    In `Supabase`, you need to create a new project, go to Settings -> Database, take the URI in the `Connection string` block and set it to `.env.local`.
 
-    For the local version of Supabase there will be something like this:
+    For the local version of `Supabase` there will be something like this:
 
     `DATABASE_URL=postgresql://postgres:postgres@localhost:54322/postgres`
 8. In order to create tables in the database, you need to run `yarn seed`
 9. To check that everything was created correctly, run the command `npx dotenv -e .env.local -- npx prisma studio` in the console
 10. The `Prisma` web interface should start. If there are any errors, try running `npx prisma generate`
-11. You can now run `yarn dev` and navigate to http://localhost:3000, the [apps](http://localhost:3000/apps) and [components](http://localhost: 3000/components) the repositories should be loaded. On the main page, the block with components and apps will be empty, since the data is taken from the database there.
-12. The database is populated when the hook in the github repository is triggered. To configure locally, do the following:
+11. You can now run `yarn dev` and navigate to http://localhost:3000, the [apps](http://localhost:3000/apps) and [components](http://localhost:3000/components) the repositories should be loaded. On the main page, the block with components and apps will be empty, since the data is taken from the database there.
+12. The database is populated when the hook in the GitHub repository is triggered. To configure locally, do the following:
 13. Launch the site if it is not already running
 
     `yarn dev`
@@ -41,7 +41,7 @@
     This is how we set up the tunnel, and all requests to `https://[URL-ID].eu.ngrok.io` will be redirected to our site `http://localhost:3000`
 
     In `Web Interface` we can see all incoming requests and responses from our API
-15. Now [configure our repository](#how-to-add-component-or-app)
+15. Now [configure our repository](#how-to-add-a-component-or-app)
 
 
 ## On server
@@ -56,7 +56,7 @@
     and run additional commands
     
     `npx prisma generate && yarn build`
-3. After the build, we need to replace `DATABASE_URL` with a link with a balancer
+3. After the build, we need to replace `DATABASE_URL` with a  `Connection pooling` link
     
     `postgres://postgres:[PASSWORD]@db.[HOST].supabase.co:6543/postgres?pgbouncer=true&connection_limit=1` and return the command
 
