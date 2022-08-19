@@ -38,22 +38,10 @@
     Forwarding        https://9a0b-43-1-42-21.eu.ngrok.io -> http://localhost:3000
     ```
     
-    Таким образом мы настроили тунель, и все запросы к `https://9a0b-43-1-42-21.eu.ngrok.io` будут переадресовываться на наш сайт `http://localhost:3000`
+    Таким образом мы настроили тунель, и все запросы к `https://[URL-ID].eu.ngrok.io` будут переадресовываться на наш сайт `http://localhost:3000`
 
     В `Web Interface` мы можем видеть все приходящие запросы и ответы нашего API
-12. Теперь настроим наш репозиторий. Для этого у него должен быть топик `scripture-open-components` или `scripture-open-apps`.
-13. Заходим в Settings -> WebHooks -> Add Webhook
-
-    Payload URL - `https://9a0b-43-1-42-21.eu.ngrok.io/api/webhook` (это ЮРЛ, который будет обрабатывать запросы и записывать в базу данных)
-
-    Content type - `application/json`
-
-    Which events would you like to trigger this webhook? - ` Let me select individual events.`
-
-    Отмечаем `Pushes` и `Repositories`
-
-    Добавляем вебхук
-14. В этот момент пройдет пинговый запрос, и данные по репозиторию а так же данные с файла oce.json запишутся в базу данных
+12. Теперь [настроим наш репозиторий)[#Как-добавить-компонент-или-апп]
 
 ## На сервере
 
@@ -76,7 +64,7 @@
     [Подробнее про настройку](https://dev.to/prisma/set-up-a-free-postgresql-database-on-supabase-to-use-with-prisma-3pk6)
 
 
-# Как добавить компонент или апп
+# [Как добавить компонент или апп]
 
 ## Базовая настройка
 
@@ -115,11 +103,11 @@
     `logo` - ссылка на логотип аппа. Если не указан то будет браться из `https://raw.githubusercontent.com/[repo]/master/images/logo.jpg`
     
     `dependencies` - массив зависимостей. Тут указываем названия пакетов с префиксом.
-2. Добавить вебхук `https://oce-site.netlify.app/api/webhook`, для того чтобы при изменениях в файле `oce.json` или в описании, добавлении топиков и т.д. - эти изменения фиксировались в базе данных
+2. Добавить вебхук, для того чтобы при изменениях в файле `oce.json` или в описании, добавлении топиков и т.д. - эти изменения фиксировались в базе данных
 
     Заходим в Settings -> WebHooks -> Add Webhook
 
-    Payload URL - `https://9a0b-43-1-42-21.eu.ngrok.io/api/webhook`
+    Payload URL - `https://oce-site.netlify.app/api/webhook` для продакшн, `https://[URL-ID].eu.ngrok.io/api/webhook` для локальной работы
 
     Content type - `application/json`
 
@@ -128,3 +116,4 @@
     Отмечаем `Pushes` и `Repositories`
 
     Добавляем вебхук
+3. В этот момент пройдет пинговый запрос, и данные по репозиторию а так же данные с файла oce.json запишутся в базу данных
