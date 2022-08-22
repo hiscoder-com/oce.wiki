@@ -99,7 +99,7 @@ If you want the component to display dependencies, then you need to correctly co
 
     `version` - the latest version of the component or app
 
-    `date` - date when the app or component was published
+    `date` - date when the app or component was published (YYYY-MM-DD)
 
     `logo` - link to app logo. If not specified, it will be taken from `https://raw.githubusercontent.com/[repo]/master/images/logo.jpg`
     
